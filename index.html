@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jurnal Guru Digital</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Lucide Icons (Inline SVGs fallback used, but loaded for compatibility) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* Active Nav Class */
+    .nav-active {
+      background-color: #eff6ff;
+      color: #2563eb;
+      border-left: 4px solid #2563eb;
+    }
+    @media (max-width: 768px) {
+      .nav-active {
+        background-color: #eff6ff;
+        color: #2563eb;
+        border-left: none;
+        border-top: 3px solid #2563eb;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col md:flex-row">
+
+  <!-- ================= SIDEBAR (DESKTOP) & TOP/BOTTOM NAV (MOBILE) ================= -->
+  <!-- Sidebar Kiri (Desktop) -->
+  <aside class="hidden md:flex flex-col w-64 bg-white border-r border-slate-200 min-h-screen fixed left-0 top-0 bottom-0 z-30">
+    <div class="p-6 border-b border-slate-100">
+      <div class="flex items-center gap-3">
+        <div class="bg-blue-600 text-white p-2.5 rounded-xl shadow-lg shadow-blue-200">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg text-slate-900 leading-none">Jurnal Guru</h1>
+          <span class="text-xs text-blue-600 font-semibold uppercase tracking-wider">Edu-Plan</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Menu Navigasi -->
+    <nav class="flex-1 p-4 space-y-1">
+      <button onclick="switchPage('dashboard')" id="nav-dashboard" class="nav-active flex items-center gap-3 w-full px-4 py-3 text-sm font-semibold rounded-xl transition duration-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 text-left">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z" />
+        </svg>
+        Dashboard
+      </button>
+
+      <button onclick="switchPage('jurnal-form')" id="nav-jurnal-form" class="flex items-center gap-3 w-full px-4 py-3 text-sm font-semibold rounded-xl transition duration-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 text-left">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+        </svg>
+        Buat Jurnal Baru
+      </button>
+
+      <button onclick="switchPage('jurnal-list')" id="nav-jurnal-list" class="flex items-center gap-3 w-full px-4 py-3 text-sm font-semibold rounded-xl transition duration-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 text-left">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        Daftar Jurnal
+      </button>
+    </nav>
+
+    <!-- Akun Guru (Simulasi) -->
+    <div class="p-4 border-t border-slate-100" id="sidebar-guru-info">
+      <div class="flex items-center gap-3 p-2 bg-slate-50 rounded-xl">
+        <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-lg">
+          👤
+        </div>
+        <div class="overflow-hidden">
+          <p class="text-xs text-slate-400 font-medium leading-none">Pengajar Utama</p>
+          <p class="text-sm font-semibold text-slate-800 truncate" id="sidebar-guru-nama">Guru Default</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 flex justify-around items-center z-50 py-2 shadow-2xl">
+    <button onclick="switchPage('dashboard')" id="mobile-nav-dashboard" class="flex flex-col items-center justify-center flex-1 text-slate-500 py-1 transition-all">
+      <span class="text-lg">📊</span>
+      <span class="text-[10px] font-bold mt-1">Dashboard</span>
+    </button>
+    <button onclick="switchPage('jurnal-form')" id="mobile-nav-jurnal-form" class="flex flex-col items-center justify-center flex-1 text-slate-500 py-1 transition-all">
+      <span class="text-lg">✍️</span>
+      <span class="text-[10px] font-bold mt-1">+ Jurnal</span>
+    </button>
+    <button onclick="switchPage('jurnal-list')" id="mobile-nav-jurnal-list" class="flex flex-col items-center justify-center flex-1 text-slate-500 py-1 transition-all">
+      <span class="text-lg">📁</span>
+      <span class="text-[10px] font-bold mt-1">List</span>
+    </button>
+  </nav>
+
+  <!-- ================= KONTEN UTAMA ================= -->
+  <main class="flex-1 md:ml-64 p-4 md:p-8 pb-24 md:pb-8 max-w-full">
+    <!-- Header Aplikasi -->
+    <header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+      <div>
+        <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">Aplikasi Kelola Pembelajaran</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5" id="page-title">Dashboard Analisis</h2>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="current-date-info" class="text-sm font-semibold text-slate-500 bg-slate-50 border border-slate-100 px-4 py-2.5 rounded-xl">
+          📅 Senin, 21 Juni 2026
+        </span>
+        <button onclick="switchPage('jurnal-form')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2.5 rounded-xl shadow-lg shadow-blue-200 transition text-sm flex items-center gap-2">
+          <span>+ Jurnal</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- NOTIFIKASI TOAST (SISTEM PESAN CUSTOM) -->
+    <div id="toast-box" class="fixed top-5 right-5 z-50 transform translate-y-[-100px] opacity-0 transition-all duration-300 pointer-events-none">
+      <div class="bg-white border-l-4 border-emerald-500 shadow-xl rounded-xl p-4 flex items-center gap-3 max-w-md">
+        <div class="p-2 bg-emerald-50 text-emerald-500 rounded-lg" id="toast-icon">
+          ✅
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-900 text-sm" id="toast-title">Sukses</h4>
+          <p class="text-xs text-slate-500" id="toast-message">Data berhasil diproses.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= HALAMAN 1: DASHBOARD ================= -->
+    <section id="page-dashboard" class="space-y-6">
+      <!-- 4 Card Statistik Utama -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Card 1 -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-4">
+          <div class="p-3 bg-blue-50 text-blue-600 rounded-xl text-2xl">📝</div>
+          <div>
+            <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Total Jurnal</p>
+            <p class="text-2xl font-extrabold text-slate-900 mt-0.5" id="stat-total-jurnal">0</p>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-4">
+          <div class="p-3 bg-emerald-50 text-emerald-600 rounded-xl text-2xl">👥</div>
+          <div>
+            <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Total Siswa</p>
+            <p class="text-2xl font-extrabold text-slate-900 mt-0.5" id="stat-total-siswa">0</p>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-4">
+          <div class="p-3 bg-amber-50 text-amber-600 rounded-xl text-2xl">✔️</div>
+          <div>
+            <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Kehadiran (Rata2)</p>
+            <p class="text-2xl font-extrabold text-slate-900 mt-0.5" id="stat-kehadiran-rata">100%</p>
+          </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-4">
+          <div class="p-3 bg-purple-50 text-purple-600 rounded-xl text-2xl">⚡</div>
+          <div>
+            <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Strategi Terpopuler</p>
+            <p class="text-sm font-extrabold text-slate-900 mt-1 truncate max-w-[120px]" id="stat-strategi-populer">PBL</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid Grafik & Aktivitas Terbaru -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Grafik Column (2/3 width on desktop) -->
+        <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-between">
+          <div class="flex justify-between items-center mb-4">
+            <div>
+              <h3 class="font-bold text-slate-900 text-lg">Statistik Entri Jurnal</h3>
+              <p class="text-xs text-slate-400">Tren intensitas mengajar berdasarkan jurnal</p>
+            </div>
+            <span class="text-xs text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full font-bold">Auto Update</span>
+          </div>
+          <div class="h-64 relative w-full flex items-center justify-center">
+            <!-- Canvas untuk Chart.js -->
+            <canvas id="dashboardChart"></canvas>
+            <!-- Fallback Info jika belum ada data -->
+            <div id="chart-fallback" class="hidden absolute inset-0 bg-white/90 flex flex-col items-center justify-center text-center p-4">
+              <span class="text-4xl mb-2">📊</span>
+              <p class="text-sm font-semibold text-slate-500">Belum ada data untuk direpresentasikan di grafik</p>
+              <p class="text-xs text-slate-400 mt-1">Buat beberapa jurnal mengajar untuk memunculkan tren grafik.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aktivitas Terbaru Column (1/3 width) -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex flex-col">
+          <div class="flex justify-between items-center mb-4">
+            <h3 class="font-bold text-slate-900 text-lg">Aktivitas Terkini</h3>
+            <button onclick="switchPage('jurnal-list')" class="text-xs text-blue-600 hover:underline font-bold">Lihat Semua</button>
+          </div>
+          
+          <div class="space-y-4 flex-1 overflow-y-auto max-h-[260px] pr-1" id="recent-activities-container">
+            <!-- Isi aktivitas terbaru akan disuntik via Javascript -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action Section -->
+      <div class="bg-gradient-to-r from-blue-600 to-indigo-700 p-6 rounded-2xl text-white shadow-xl flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="space-y-1 text-center md:text-left">
+          <h3 class="text-lg font-bold">Siap Mencatat Aktivitas Mengajar Hari Ini?</h3>
+          <p class="text-sm text-blue-100">Tulis jurnal harian dengan cepat dan pantau perkembangan belajar siswa Anda.</p>
+        </div>
+        <button onclick="switchPage('jurnal-form')" class="bg-white hover:bg-slate-100 text-blue-600 font-bold px-6 py-3 rounded-xl shadow-md transition whitespace-nowrap text-sm">
+          Mulai Tulis Jurnal
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= HALAMAN 2: FORM UTAMA JURNAL GURU ================= -->
+    <section id="page-jurnal-form" class="hidden space-y-6">
+      <form id="main-jurnal-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+        <input type="hidden" id="form-edit-id" value="">
+        
+        <!-- STEP CARD 1: INFORMASI UMUM -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm space-y-4">
+          <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+            <span class="text-2xl">📋</span>
+            <div>
+              <h3 class="font-bold text-slate-900 text-base">Bagian A: Informasi Umum</h3>
+              <p class="text-xs text-slate-400">Identitas dasar pelaksanaan kegiatan belajar mengajar.</p>
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Hari dan Tanggal <span class="text-red-500">*</span></label>
+              <input type="date" id="input-tanggal" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition duration-200">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Waktu / Jam Pelajaran (JP) <span class="text-red-500">*</span></label>
+              <input type="text" id="input-jp" required placeholder="Contoh: Jam ke 1 - 3 (07:30 - 09:45)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition duration-200">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Mata Pelajaran <span class="text-red-500">*</span></label>
+              <select id="input-mapel" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition duration-200">
+                <option value="">Pilih Mata Pelajaran...</option>
+                <option value="Matematika">Matematika</option>
+                <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+                <option value="Bahasa Inggris">Bahasa Inggris</option>
+                <option value="Informatika">Informatika / IT</option>
+                <option value="Fisika">Fisika</option>
+                <option value="Kimia">Kimia</option>
+                <option value="Biologi">Biologi</option>
+                <option value="Sejarah">Sejarah</option>
+                <option value="Pancasila">Pendidikan Pancasila</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Kelas & Semester <span class="text-red-500">*</span></label>
+              <input type="text" id="input-kelas-semester" required placeholder="Contoh: X-A / Ganjil" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition duration-200">
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP CARD 2: FOKUS PEMBELAJARAN -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm space-y-4">
+          <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+            <span class="text-2xl">🎯</span>
+            <div>
+              <h3 class="font-bold text-slate-900 text-base">Bagian B: Fokus Pembelajaran</h3>
+              <p class="text-xs text-slate-400">Sasaran target dan esensi materi yang dipelajari.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Tujuan Pembelajaran <span class="text-red-500">*</span></label>
+              <textarea id="input-tujuan" required rows="3" placeholder="Contoh: Siswa mampu mempraktikkan coding looping sederhana." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition duration-200"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Materi Pokok <span class="text-red-500">*</span></label>
+              <textarea id="input-materi" required rows="3" placeholder="Contoh: Pemrograman Dasar - Looping (For, While)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition duration-200"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP CARD 3: PELAKSANAAN PEMBELAJARAN -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm space-y-4">
+          <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+            <span class="text-2xl">⚡</span>
+            <div>
+              <h3 class="font-bold text-slate-900 text-base">Bagian C: Pelaksanaan Pembelajaran</h3>
+              <p class="text-xs text-slate-400">Alur pengajaran nyata dan metode pedagogis yang diimplementasikan.</p>
+            </div>
+          </div>
+
+          <!-- Rangkuman Deskripsi Kegiatan -->
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Rangkuman Deskripsi Kegiatan <span class="text-red-500">*</span></label>
+            <textarea id="input-deskripsi-kegiatan" required rows="5" placeholder="Tuliskan secara lengkap rangkuman aktivitas pembelajaran dari pendahuluan, inti, hingga penutup..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition duration-200"></textarea>
+          </div>
+
+          <!-- Strategi Pembelajaran (Checkbox Grid) -->
+          <div class="mt-4 bg-slate-50 p-4 rounded-xl border border-slate-100">
+            <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Strategi / Model Pembelajaran Terapan (Multi-select)</h4>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+              <label class="flex items-center gap-2 bg-white p-3 rounded-lg border border-slate-200 hover:border-blue-300 transition cursor-pointer text-xs font-semibold">
+                <input type="checkbox" name="strategi" value="Project-Based Learning (PBL)" class="w-4 h-4 text-blue-600 rounded">
+                <span>Project-Based (PBL)</span>
+              </label>
+              <label class="flex items-center gap-2 bg-white p-3 rounded-lg border border-slate-200 hover:border-blue-300 transition cursor-pointer text-xs font-semibold">
+                <input type="checkbox" name="strategi" value="Problem-Based Learning" class="w-4 h-4 text-blue-600 rounded">
+                <span>Problem-Based</span>
+              </label>
+              <label class="flex items-center gap-2 bg-white p-3 rounded-lg border border-slate-200 hover:border-blue-300 transition cursor-pointer text-xs font-semibold">
+                <input type="checkbox" name="strategi" value="Inquiry-Based Learning" class="w-4 h-4 text-blue-600 rounded">
+                <span>Inquiry-Based</span>
+              </label>
+              <label class="flex items-center gap-2 bg-white p-3 rounded-lg border border-slate-200 hover:border-blue-300 transition cursor-pointer text-xs font-semibold">
+                <input type="checkbox" name="strategi" value="Case-Based Learning" class="w-4 h-4 text-blue-600 rounded">
+                <span>Case-Based</span>
+              </label>
+              <label class="flex items-center gap-2 bg-white p-3 rounded-lg border border-slate-200 hover:border-blue-300 transition cursor-pointer text-xs font-semibold">
+                <input type="checkbox" name="strategi" value="Flipped Classroom" class="w-4 h-4 text-blue-600 rounded">
+                <span>Flipped Classroom</span>
+              </label>
+              <label class="flex items-center gap-2 bg-white p-3 rounded-lg border border-slate-200 hover:border-blue-300 transition cursor-pointer text-xs font-semibold">
+                <input type="checkbox" name="strategi" value="Station Rotation" class="w-4 h-4 text-blue-600 rounded">
+                <span>Station Rotation</span>
+              </label>
+              <label class="flex items-center gap-2 bg-white p-3 rounded-lg border border-slate-200 hover:border-blue-300 transition cursor-pointer text-xs font-semibold">
+                <input type="checkbox" name="strategi" value="Cooperative Learning" class="w-4 h-4 text-blue-600 rounded">
+                <span>Cooperative Learning</span>
+              </label>
+              <label class="flex items-center gap-2 bg-white p-3 rounded-lg border border-slate-200 hover:border-blue-300 transition cursor-pointer text-xs font-semibold">
+                <input type="checkbox" name="strategi" value="Discovery Learning" class="w-4 h-4 text-blue-600 rounded">
+                <span>Discovery Learning</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP CARD 4: DATA SISWA DAN ABSENSI -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">👥</span>
+              <div>
+                <h3 class="font-bold text-slate-900 text-base">Bagian D: Data Siswa & Absensi</h3>
+                <p class="text-xs text-slate-400">Kelola jumlah total murid dan rincian ketidakhadiran di kelas.</p>
+              </div>
+            </div>
+            
+            <!-- Simulasi Integrasi Master Data -->
+            <button type="button" onclick="loadSimulationAbsence()" class="text-xs text-blue-600 bg-blue-50 border border-blue-200 hover:bg-blue-100 px-4 py-2 rounded-xl transition font-bold flex items-center gap-1.5 self-start md:self-auto">
+              🔄 Sinkron data dari Master API
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Input Angka Total -->
+            <div class="md:col-span-1 space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Jumlah Siswa Kelas <span class="text-red-500">*</span></label>
+                <input type="number" id="input-jumlah-siswa" required min="1" placeholder="Contoh: 36" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition duration-200">
+              </div>
+              <div class="p-4 bg-blue-50/50 rounded-xl border border-blue-100 text-xs text-slate-600 space-y-2">
+                <p class="font-bold text-blue-800">💡 Petunjuk Pengisian Absensi</p>
+                <p>Silakan input nama-nama siswa yang tidak hadir di kolom kanan untuk menjaga akurasi jurnal. Siswa yang tidak dimasukkan otomatis terhitung hadir.</p>
+              </div>
+            </div>
+
+            <!-- Input Daftar Absen Siswa -->
+            <div class="md:col-span-2 space-y-3">
+              <div class="flex justify-between items-center">
+                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Siswa yang Tidak Hadir (Absensi)</label>
+                <button type="button" onclick="addAbsenRow()" class="text-xs text-blue-600 hover:text-blue-700 font-extrabold flex items-center gap-1">+ Tambah Data</button>
+              </div>
+
+              <!-- Container Row Absensi -->
+              <div id="absen-rows-container" class="space-y-2 max-h-[220px] overflow-y-auto pr-2">
+                <!-- Row absensi disisipkan lewat JS -->
+              </div>
+              
+              <!-- Jika data absen kosong -->
+              <div id="absen-empty-state" class="text-center py-6 bg-slate-50 rounded-xl border border-dashed border-slate-200 text-xs text-slate-400">
+                Semua siswa terhitung HADIR. Tekan "+ Tambah Data" untuk mencatat siswa yang Sakit, Izin, atau Alfa.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP CARD 5: EVALUASI & REFLEKSI -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm space-y-4">
+          <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+            <span class="text-2xl">🧠</span>
+            <div>
+              <h3 class="font-bold text-slate-900 text-base">Bagian E: Evaluasi & Refleksi</h3>
+              <p class="text-xs text-slate-400">Penilaian, catatan perkembangan siswa, dan evaluasi diri guru.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Penilaian / Assessment <span class="text-red-500">*</span></label>
+              <textarea id="input-penilaian" required rows="4" placeholder="Contoh: Tugas formatif individu pengerjaan kuis struktur perulangan (10 soal PG)." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition duration-200"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Catatan Khusus Kelas <span class="text-red-500">*</span></label>
+              <textarea id="input-catatan-khusus" required rows="4" placeholder="Contoh: Budi sangat aktif membantu temannya yang kesulitan, AC kelas bocor air sedikit di bagian belakang." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition duration-200"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Refleksi Personal Guru <span class="text-red-500">*</span></label>
+              <textarea id="input-refleksi" required rows="4" placeholder="Contoh: Alokasi waktu di kegiatan inti agak mulur karena diskusi kelompok sangat dinamis. Pertemuan berikutnya perlu diperketat timernya." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition duration-200"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- BUTTONS ACTION FORM -->
+        <div class="flex justify-end gap-3 pt-4 border-t border-slate-200">
+          <button type="button" onclick="cancelForm()" class="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold px-6 py-3 rounded-xl transition text-sm">
+            Batal
+          </button>
+          <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-3 rounded-xl shadow-lg shadow-blue-200 transition text-sm">
+            Simpan Jurnal Mengajar
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ================= HALAMAN 3: DAFTAR JURNAL ================= -->
+    <section id="page-jurnal-list" class="hidden space-y-6">
+      <!-- Search & Filter Card -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex flex-col md:flex-row gap-4 items-center justify-between">
+        <div class="relative w-full md:w-1/3">
+          <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+            🔍
+          </span>
+          <input type="text" id="filter-search" oninput="applyFilters()" placeholder="Cari materi, tujuan, atau kelas..." class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition">
+        </div>
+        
+        <div class="flex flex-wrap gap-3 w-full md:w-auto justify-end">
+          <select id="filter-mapel" onchange="applyFilters()" class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition">
+            <option value="">Semua Mapel</option>
+            <option value="Matematika">Matematika</option>
+            <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+            <option value="Bahasa Inggris">Bahasa Inggris</option>
+            <option value="Informatika">Informatika / IT</option>
+            <option value="Fisika">Fisika</option>
+            <option value="Kimia">Kimia</option>
+            <option value="Biologi">Biologi</option>
+            <option value="Sejarah">Sejarah</option>
+            <option value="Pancasila">Pendidikan Pancasila</option>
+          </select>
+
+          <input type="date" id="filter-tanggal" onchange="applyFilters()" class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition">
+          
+          <button onclick="clearFilters()" class="text-xs text-slate-500 hover:text-blue-600 font-bold transition">
+            Reset Filter
+          </button>
+        </div>
+      </div>
+
+      <!-- Container Grid List Jurnal -->
+      <div id="jurnal-cards-container" class="grid grid-cols-1 gap-6">
+        <!-- Disuntik lewat JS -->
+      </div>
+
+      <!-- Empty State List Jurnal -->
+      <div id="jurnal-empty-state" class="hidden text-center py-20 bg-white rounded-2xl border border-slate-100 shadow-sm">
+        <span class="text-6xl">📭</span>
+        <h3 class="text-lg font-bold text-slate-900 mt-4">Belum Ada Jurnal Mengajar</h3>
+        <p class="text-sm text-slate-400 mt-1 max-w-sm mx-auto">Anda belum mengisi jurnal hari ini atau hasil pencarian filter tidak ditemukan.</p>
+        <button onclick="switchPage('jurnal-form')" class="mt-6 bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-2.5 rounded-xl shadow-lg shadow-blue-200 transition text-sm">
+          Buat Jurnal Pertama Anda
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= JAVASCRIPT LOGIC (VANILLA JS) ================= -->
+  <script>
+    // --- CONTEXT & DATA STATE ---
+    let JURNAL_DATA = [];
+    let CHART_INSTANCE = null;
+    let MASTER_DATA_LOADED = false;
+
+    // Dummy Master Data API Response
+    const DUMMY_API_TEACHER = {
+      guru: {
+        nip: "198804152012121003",
+        nama: "Drs. Hermawan Pradana, M.Pd.",
+        sekolah: "SMA Unggulan Harapan Bangsa",
+        akademik_tahun: "2026/2027",
+        kelas_binaan: ["X-A", "X-B", "XI-IPA-1", "XII-IPS-3"]
+      },
+      mata_pelajaran: [
+        "Informatika",
+        "Matematika Peminatan",
+        "Pemrograman Dasar",
+        "Kecerdasan Buatan (AI) Dasar"
+      ]
+    };
+
+    const DUMMY_API_STUDENTS = {
+      kelas_aktif: "X-A",
+      total_siswa: 36,
+      siswa_absen: [
+        { nama: "Budi Setiawan", status: "Sakit" },
+        { nama: "Siti Rahmawati", status: "Izin" },
+        { nama: "Daniel Wijaya", status: "Alfa" }
+      ]
+    };
+
+    // --- LIFE CYCLE & INITIALIZATION ---
+    window.onload = function() {
+      // Inisialisasi data dari localStorage
+      const savedData = localStorage.getItem('JURNAL_GURU_LOCAL');
+      if (savedData) {
+        JURNAL_DATA = JSON.parse(savedData);
+      } else {
+        // Mock data awal agar dashboard tidak kosong saat pertama dibuka
+        injectMockJurnalData();
+      }
+
+      // Update tanggal hari ini di UI
+      updateCurrentDate();
+      
+      // Update UI Dashboard & List
+      renderDashboard();
+      renderJurnalList();
+
+      // Secara default, render profil guru bawaan
+      updateGuruProfileUI("Drs. Hermawan (Default)");
+
+      // Deteksi Hash URL jika ada
+      const currentHash = window.location.hash.replace('#', '') || 'dashboard';
+      switchPage(currentHash);
+    };
+
+    // --- MOCK DATA GENERATOR ---
+    function injectMockJurnalData() {
+      const mock = [
+        {
+          id: "J-01",
+          tanggal: "2026-06-18",
+          jp: "Jam ke 1 - 2 (07.30 - 09.00)",
+          mapel: "Matematika",
+          kelasSemester: "X-A / Ganjil",
+          tujuan: "Siswa mampu merumuskan nilai suku ke-n pada barisan aritmatika.",
+          materi: "Barisan dan Deret Aritmatika",
+          deskripsiKegiatan: "Membuka kelas dengan salam dan memeriksa kesiapan belajar siswa. Kegiatan dilanjutkan dengan diskusi kelompok memecahkan teka-teki pola bilangan pada modul halaman 42. Siswa secara mandiri merumuskan barisan pola bilangan tersebut dan kelas ditutup dengan doa bersama.",
+          strategi: ["Problem-Based Learning", "Cooperative Learning"],
+          jumlahSiswa: 36,
+          absensi: [
+            { nama: "Aris Setiawan", status: "Sakit" }
+          ],
+          penilaian: "Tes formatif tertulis berupa 3 soal esai pemecahan pola bilangan.",
+          catatanKhusus: "Siswa sangat antusias saat permainan tebak pola.",
+          refleksi: "Alokasi waktu sangat pas, pemahaman konsep mencapai 85%."
+        },
+        {
+          id: "J-02",
+          tanggal: "2026-06-19",
+          jp: "Jam ke 3 - 5 (09.15 - 11.30)",
+          mapel: "Informatika",
+          kelasSemester: "XI-IPA-1 / Ganjil",
+          tujuan: "Siswa mampu membuat program percabangan bersarang (Nested-If).",
+          materi: "Percabangan Kondisional Kompleks",
+          deskripsiKegiatan: "Guru mereview materi percabangan tunggal pertemuan minggu lalu. Kemudian siswa diajak melakukan praktik mandiri di laboratorium komputer untuk membuat aplikasi simulasi penentuan Indeks Prestasi Kumulatif (IPK) bersarang. Diakhiri dengan evaluasi hasil praktikum serta penyampaian instruksi tugas rumah.",
+          strategi: ["Project-Based Learning (PBL)", "Discovery Learning"],
+          jumlahSiswa: 32,
+          absensi: [
+            { nama: "Fitri Astuti", status: "Izin" },
+            { nama: "Zaka Saputra", status: "Alfa" }
+          ],
+          penilaian: "Penilaian berbasis praktikum (rubrik penulisan kode sintaks).",
+          catatanKhusus: "Fasilitas lab memadai, namun 1 komputer mengalami kendala monitor mati.",
+          refleksi: "Perlu bimbingan ekstra untuk siswa yang masih lambat mengetik sintaks."
+        }
+      ];
+      JURNAL_DATA = mock;
+      saveToStorage();
+    }
+
+    // --- SYSTEM STORAGE ---
+    function saveToStorage() {
+      localStorage.setItem('JURNAL_GURU_LOCAL', JSON.stringify(JURNAL_DATA));
+    }
+
+    // --- DATE HELPER ---
+    function updateCurrentDate() {
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      const today = new Date();
+      document.getElementById('current-date-info').innerText = "📅 " + today.toLocaleDateString('id-ID', options);
+    }
+
+    // --- SPA NAVIGATOR ---
+    function switchPage(pageId) {
+      const pages = ['dashboard', 'jurnal-form', 'jurnal-list'];
+      
+      pages.forEach(p => {
+        const el = document.getElementById(`page-${p}`);
+        if (el) {
+          if (p === pageId) {
+            el.classList.remove('hidden');
+          } else {
+            el.classList.add('hidden');
+          }
+        }
+
+        // Sidebar Styling Desktop
+        const navEl = document.getElementById(`nav-${p}`);
+        if (navEl) {
+          if (p === pageId) {
+            navEl.classList.add('nav-active');
+          } else {
+            navEl.classList.remove('nav-active');
+          }
+        }
+
+        // Mobile Nav Styling
+        const mobNavEl = document.getElementById(`mobile-nav-${p}`);
+        if (mobNavEl) {
+          if (p === pageId) {
+            mobNavEl.classList.add('text-blue-600', 'scale-110');
+            mobNavEl.classList.remove('text-slate-500');
+          } else {
+            mobNavEl.classList.remove('text-blue-600', 'scale-110');
+            mobNavEl.classList.add('text-slate-500');
+          }
+        }
+      });
+
+      // Update Header Title secara Dinamis
+      const titleEl = document.getElementById('page-title');
+      if (pageId === 'dashboard') {
+        titleEl.innerText = "Dashboard Analisis";
+        renderDashboard(); // Re-render chart agar responsif terhadap kontainer baru
+      } else if (pageId === 'jurnal-form') {
+        const isEdit = document.getElementById('form-edit-id').value;
+        titleEl.innerText = isEdit ? "Ubah Jurnal Mengajar" : "Tulis Jurnal Harian Baru";
+      } else if (pageId === 'jurnal-list') {
+        titleEl.innerText = "Riwayat Jurnal Mengajar";
+        renderJurnalList();
+      }
+
+      // Update Hash
+      window.location.hash = pageId;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- NOTIFIKASI TOAST ---
+    function showToast(title, message, type = 'success') {
+      const toastBox = document.getElementById('toast-box');
+      const toastTitle = document.getElementById('toast-title');
+      const toastMessage = document.getElementById('toast-message');
+      const toastIcon = document.getElementById('toast-icon');
+
+      toastTitle.innerText = title;
+      toastMessage.innerText = message;
+
+      if (type === 'success') {
+        toastBox.firstElementChild.className = "bg-white border-l-4 border-emerald-500 shadow-xl rounded-xl p-4 flex items-center gap-3 max-w-md";
+        toastIcon.innerHTML = "✅";
+        toastIcon.className = "p-2 bg-emerald-50 text-emerald-500 rounded-lg";
+      } else {
+        toastBox.firstElementChild.className = "bg-white border-l-4 border-amber-500 shadow-xl rounded-xl p-4 flex items-center gap-3 max-w-md";
+        toastIcon.innerHTML = "⚠️";
+        toastIcon.className = "p-2 bg-amber-50 text-amber-500 rounded-lg";
+      }
+
+      // Tampilkan
+      toastBox.classList.remove('opacity-0', 'translate-y-[-100px]');
+      toastBox.classList.add('opacity-100', 'translate-y-0');
+
+      // Hilang otomatis setelah 3,5 detik
+      setTimeout(() => {
+        toastBox.classList.remove('opacity-100', 'translate-y-0');
+        toastBox.classList.add('opacity-0', 'translate-y-[-100px]');
+      }, 3500);
+    }
+
+    // --- PROFILE GURU UPDATE ---
+    function updateGuruProfileUI(name) {
+      document.getElementById('sidebar-guru-nama').innerText = name;
+    }
+
+    // Integrasi absensi dari API simulasi langsung ke formulir isian
+    function loadSimulationAbsence() {
+      if (!MASTER_DATA_LOADED) {
+        MASTER_DATA_LOADED = true;
+        
+        // Mutasi Dropdown Pilihan Mapel agar menggunakan data simulasi
+        const mapelSelect = document.getElementById('input-mapel');
+        mapelSelect.innerHTML = `<option value="">Pilih Mata Pelajaran (Simulasi)...</option>`;
+        DUMMY_API_TEACHER.mata_pelajaran.forEach(subj => {
+          mapelSelect.innerHTML += `<option value="${subj}">${subj}</option>`;
+        });
+
+        // Update Profil Guru di Sidebar & Dashboard
+        updateGuruProfileUI(DUMMY_API_TEACHER.guru.nama);
+      }
+
+      // Set input angka total siswa dari data API
+      document.getElementById('input-jumlah-siswa').value = DUMMY_API_STUDENTS.total_siswa;
+
+      // Bersihkan baris absensi form yang lama
+      const container = document.getElementById('absen-rows-container');
+      container.innerHTML = "";
+
+      // Tambahkan baris absensi dari API ke form
+      DUMMY_API_STUDENTS.siswa_absen.forEach(sa => {
+        addAbsenRow(sa.nama, sa.status);
+      });
+
+      showToast("Data Absensi Diimpor", `Sukses memuat ${DUMMY_API_STUDENTS.siswa_absen.length} entri ketidakhadiran dari database kelas X-A.`, "success");
+    }
+
+    // --- FORM ABSENSI LIST MANAGMENT (Dinamis) ---
+    function addAbsenRow(nama = "", status = "Sakit") {
+      const container = document.getElementById('absen-rows-container');
+      const emptyState = document.getElementById('absen-empty-state');
+      
+      emptyState.classList.add('hidden');
+
+      const id = 'row-' + Date.now() + Math.random().toString(36).substr(2, 4);
+
+      const html = `
+        <div id="${id}" class="flex gap-2 items-center bg-slate-50 p-2.5 rounded-xl border border-slate-200 animate-fadeIn">
+          <input type="text" placeholder="Nama Lengkap Siswa" value="${nama}" required class="absen-nama flex-1 bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500">
+          <select class="absen-status bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500 font-semibold">
+            <option value="Sakit" ${status === 'Sakit' ? 'selected' : ''}>💊 Sakit</option>
+            <option value="Izin" ${status === 'Izin' ? 'selected' : ''}>✉️ Izin</option>
+            <option value="Alfa" ${status === 'Alfa' ? 'selected' : ''}>❌ Alfa</option>
+          </select>
+          <button type="button" onclick="removeAbsenRow('${id}')" class="text-rose-500 hover:bg-rose-50 p-1.5 rounded-lg transition text-sm">
+            🗑️
+          </button>
+        </div>
+      `;
+      container.insertAdjacentHTML('beforeend', html);
+    }
+
+    function removeAbsenRow(id) {
+      const row = document.getElementById(id);
+      if (row) {
+        row.remove();
+      }
+
+      const container = document.getElementById('absen-rows-container');
+      if (container.children.length === 0) {
+        document.getElementById('absen-empty-state').classList.remove('hidden');
+      }
+    }
+
+    function getAbsenDataFromForm() {
+      const container = document.getElementById('absen-rows-container');
+      const namaInputs = container.getElementsByClassName('absen-nama');
+      const statusSelects = container.getElementsByClassName('absen-status');
+      
+      const res = [];
+      for (let i = 0; i < namaInputs.length; i++) {
+        if (namaInputs[i].value.trim() !== "") {
+          res.push({
+            nama: namaInputs[i].value.trim(),
+            status: statusSelects[i].value
+          });
+        }
+      }
+      return res;
+    }
+
+    // --- FORM MAIN SUBMIT (CREATE & UPDATE) ---
+    function handleFormSubmit(e) {
+      e.preventDefault();
+
+      // Collect Strategi Pembelajaran (Multi-select)
+      const strategiChecked = [];
+      const checkboxes = document.getElementsByName('strategi');
+      checkboxes.forEach(cb => {
+        if (cb.checked) {
+          strategiChecked.push(cb.value);
+        }
+      });
+
+      // Validasi Minimal Satu Strategi Terpilih
+      if (strategiChecked.length === 0) {
+        showToast("Formulir Belum Lengkap", "Harap pilih minimal satu strategi pembelajaran.", "warn");
+        return;
+      }
+
+      // Collect Absensi
+      const dataAbsensi = getAbsenDataFromForm();
+
+      // Collect Data Form
+      const editId = document.getElementById('form-edit-id').value;
+      const formData = {
+        id: editId || 'J-' + Date.now(),
+        tanggal: document.getElementById('input-tanggal').value,
+        jp: document.getElementById('input-jp').value,
+        mapel: document.getElementById('input-mapel').value,
+        kelasSemester: document.getElementById('input-kelas-semester').value,
+        tujuan: document.getElementById('input-tujuan').value,
+        materi: document.getElementById('input-materi').value,
+        deskripsiKegiatan: document.getElementById('input-deskripsi-kegiatan').value,
+        strategi: strategiChecked,
+        jumlahSiswa: parseInt(document.getElementById('input-jumlah-siswa').value) || 0,
+        absensi: dataAbsensi,
+        penilaian: document.getElementById('input-penilaian').value,
+        catatanKhusus: document.getElementById('input-catatan-khusus').value,
+        refleksi: document.getElementById('input-refleksi').value
+      };
+
+      if (editId) {
+        // Edit mode
+        const index = JURNAL_DATA.findIndex(item => item.id === editId);
+        if (index !== -1) {
+          JURNAL_DATA[index] = formData;
+          showToast("Jurnal Berhasil Diperbarui", "Catatan pembelajaran berhasil disimpan.", "success");
+        }
+      } else {
+        // Create mode
+        JURNAL_DATA.unshift(formData);
+        showToast("Jurnal Baru Terbuat", "Entri mengajar sukses ditambahkan ke arsip lokal.", "success");
+      }
+
+      // Simpan & Reset
+      saveToStorage();
+      resetJurnalForm();
+      switchPage('dashboard');
+    }
+
+    function resetJurnalForm() {
+      document.getElementById('main-jurnal-form').reset();
+      document.getElementById('form-edit-id').value = "";
+      document.getElementById('absen-rows-container').innerHTML = "";
+      document.getElementById('absen-empty-state').classList.remove('hidden');
+
+      // Set input tanggal ke hari ini secara default
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('input-tanggal').value = today;
+    }
+
+    function cancelForm() {
+      resetJurnalForm();
+      switchPage('dashboard');
+    }
+
+    // --- EDIT & DELETE JURNAL PROCESS ---
+    function triggerEditJurnal(id) {
+      const jurnal = JURNAL_DATA.find(item => item.id === id);
+      if (!jurnal) return;
+
+      // Pindahkan data ke isian Form
+      document.getElementById('form-edit-id').value = jurnal.id;
+      document.getElementById('input-tanggal').value = jurnal.tanggal;
+      document.getElementById('input-jp').value = jurnal.jp;
+      document.getElementById('input-mapel').value = jurnal.mapel;
+      document.getElementById('input-kelas-semester').value = jurnal.kelasSemester;
+      document.getElementById('input-tujuan').value = jurnal.tujuan;
+      document.getElementById('input-materi').value = jurnal.materi;
+      document.getElementById('input-deskripsi-kegiatan').value = jurnal.deskripsiKegiatan || "";
+
+      // Reset strategi checkbox
+      const checkboxes = document.getElementsByName('strategi');
+      checkboxes.forEach(cb => {
+        cb.checked = jurnal.strategi.includes(cb.value);
+      });
+
+      // Data siswa & Absensi
+      document.getElementById('input-jumlah-siswa').value = jurnal.jumlahSiswa;
+      const absenContainer = document.getElementById('absen-rows-container');
+      absenContainer.innerHTML = "";
+      if (jurnal.absensi && jurnal.absensi.length > 0) {
+        document.getElementById('absen-empty-state').classList.add('hidden');
+        jurnal.absensi.forEach(ab => {
+          addAbsenRow(ab.nama, ab.status);
+        });
+      } else {
+        document.getElementById('absen-empty-state').classList.remove('hidden');
+      }
+
+      // Evaluasi & refleksi
+      document.getElementById('input-penilaian').value = jurnal.penilaian;
+      document.getElementById('input-catatan-khusus').value = jurnal.catatanKhusus;
+      document.getElementById('input-refleksi').value = jurnal.refleksi;
+
+      // Pindah halaman ke form
+      switchPage('jurnal-form');
+    }
+
+    function triggerDeleteJurnal(id) {
+      const confirmed = confirm("Apakah Anda yakin ingin menghapus jurnal ini? Data tidak dapat dipulihkan.");
+      if (!confirmed) return;
+
+      JURNAL_DATA = JURNAL_DATA.filter(item => item.id !== id);
+      saveToStorage();
+      showToast("Data Dihapus", "Jurnal mengajar berhasil dilenyapkan dari memori.", "success");
+      
+      // Update UI saat ini
+      const activePage = window.location.hash.replace('#', '') || 'dashboard';
+      if (activePage === 'dashboard') {
+        renderDashboard();
+      } else {
+        renderJurnalList();
+      }
+    }
+
+    // --- SEARCH & FILTER LOGIC ---
+    function applyFilters() {
+      const q = document.getElementById('filter-search').value.toLowerCase();
+      const mapel = document.getElementById('filter-mapel').value;
+      const tanggal = document.getElementById('filter-tanggal').value;
+
+      const filtered = JURNAL_DATA.filter(j => {
+        const matchesSearch = j.materi.toLowerCase().includes(q) || 
+                              j.tujuan.toLowerCase().includes(q) || 
+                              j.kelasSemester.toLowerCase().includes(q) ||
+                              j.mapel.toLowerCase().includes(q);
+        const matchesMapel = mapel === "" ? true : j.mapel === mapel;
+        const matchesTanggal = tanggal === "" ? true : j.tanggal === tanggal;
+
+        return matchesSearch && matchesMapel && matchesTanggal;
+      });
+
+      renderJurnalList(filtered);
+    }
+
+    function clearFilters() {
+      document.getElementById('filter-search').value = "";
+      document.getElementById('filter-mapel').value = "";
+      document.getElementById('filter-tanggal').value = "";
+      renderJurnalList(JURNAL_DATA);
+    }
+
+    // --- RENDER COMPONENT: DASHBOARD ---
+    function renderDashboard() {
+      // 1. Hitung total jurnal
+      const totalJurnal = JURNAL_DATA.length;
+      document.getElementById('stat-total-jurnal').innerText = totalJurnal;
+
+      // 2. Hitung total siswa (kumulatif unik/jumlah total) & kehadiran rata-rata
+      let akumulasiSiswa = 0;
+      let totalTidakHadir = 0;
+      const strategiCounts = {};
+
+      JURNAL_DATA.forEach(j => {
+        akumulasiSiswa += j.jumlahSiswa;
+        if (j.absensi) {
+          totalTidakHadir += j.absensi.length;
+        }
+        if (j.strategi) {
+          j.strategi.forEach(str => {
+            strategiCounts[str] = (strategiCounts[str] || 0) + 1;
+          });
+        }
+      });
+
+      document.getElementById('stat-total-siswa').innerText = totalJurnal > 0 ? Math.round(akumulasiSiswa / totalJurnal) : 0;
+
+      // Kehadiran Rata-rata
+      let percentKehadiran = 100;
+      if (akumulasiSiswa > 0) {
+        const totalHadir = akumulasiSiswa - totalTidakHadir;
+        percentKehadiran = Math.round((totalHadir / akumulasiSiswa) * 100);
+      }
+      document.getElementById('stat-kehadiran-rata').innerText = `${percentKehadiran}%`;
+
+      // Strategi Terpopuler
+      let topStrat = "-";
+      let maxCount = 0;
+      for (const [key, val] of Object.entries(strategiCounts)) {
+        if (val > maxCount) {
+          maxCount = val;
+          topStrat = key;
+        }
+      }
+      document.getElementById('stat-strategi-populer').innerText = topStrat.replace("Learning", "").trim();
+
+      // 3. Render Daftar Aktivitas Terkini (3 Entri Pertama)
+      const activityContainer = document.getElementById('recent-activities-container');
+      activityContainer.innerHTML = "";
+
+      if (JURNAL_DATA.length === 0) {
+        activityContainer.innerHTML = `
+          <div class="text-center py-8 text-slate-400 text-xs">
+            Tidak ada aktivitas mengajar terbaru.
+          </div>
+        `;
+      } else {
+        const sliced = JURNAL_DATA.slice(0, 3);
+        sliced.forEach(item => {
+          activityContainer.innerHTML += `
+            <div class="p-3 bg-slate-50 hover:bg-slate-100 rounded-xl transition flex items-start gap-3 border border-slate-100">
+              <div class="text-xl mt-0.5">📚</div>
+              <div class="overflow-hidden flex-1">
+                <h5 class="font-bold text-xs text-slate-800 truncate">${item.materi}</h5>
+                <p class="text-[10px] text-slate-400 mt-0.5">Kelas ${item.kelasSemester} • ${item.mapel}</p>
+                <p class="text-[10px] text-blue-600 font-semibold mt-1">${formatTanggalId(item.tanggal)}</p>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      // 4. Inisialisasi atau Update Grafik (Chart.js)
+      renderChartJS();
+    }
+
+    // Helper Tanggal agar ramah dibaca di Indonesia
+    function formatTanggalId(dateStr) {
+      if (!dateStr) return "-";
+      const parts = dateStr.split('-');
+      if (parts.length !== 3) return dateStr;
+      const textBulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      return `${parts[2]} ${textBulan[parseInt(parts[1]) - 1]} ${parts[0]}`;
+    }
+
+    // --- CHART CREATION LOGIC ---
+    function renderChartJS() {
+      const fallback = document.getElementById('chart-fallback');
+      
+      if (JURNAL_DATA.length === 0) {
+        fallback.classList.remove('hidden');
+        if (CHART_INSTANCE) {
+          CHART_INSTANCE.destroy();
+          CHART_INSTANCE = null;
+        }
+        return;
+      }
+
+      fallback.classList.add('hidden');
+
+      // Kelompokkan data jurnal berdasarkan 7 tanggal pengisian terakhir
+      const reversedData = [...JURNAL_DATA].reverse();
+      const dateMap = {};
+      
+      reversedData.forEach(j => {
+        const shortDate = formatTanggalId(j.tanggal);
+        dateMap[shortDate] = (dateMap[shortDate] || 0) + 1;
+      });
+
+      const labels = Object.keys(dateMap).slice(-7);
+      const dataValues = Object.values(dateMap).slice(-7);
+
+      const ctx = document.getElementById('dashboardChart').getContext('2d');
+
+      if (CHART_INSTANCE) {
+        CHART_INSTANCE.destroy();
+      }
+
+      CHART_INSTANCE = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Intensitas Jurnal Mengajar',
+            data: dataValues,
+            borderColor: '#2563eb',
+            backgroundColor: 'rgba(37, 99, 235, 0.05)',
+            borderWidth: 3,
+            fill: true,
+            tension: 0.3,
+            pointBackgroundColor: '#2563eb',
+            pointHoverRadius: 7
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: false
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                stepSize: 1,
+                font: {
+                  family: 'Plus Jakarta Sans',
+                  size: 10
+                }
+              },
+              grid: {
+                color: '#f1f5f9'
+              }
+            },
+            x: {
+              grid: {
+                display: false
+              },
+              ticks: {
+                font: {
+                  family: 'Plus Jakarta Sans',
+                  size: 10
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // --- RENDER COMPONENT: DAFTAR JURNAL (RIWAYAT) ---
+    function renderJurnalList(dataToRender = null) {
+      const renderSource = dataToRender !== null ? dataToRender : JURNAL_DATA;
+      const listContainer = document.getElementById('jurnal-cards-container');
+      const emptyState = document.getElementById('jurnal-empty-state');
+
+      // Reset
+      listContainer.innerHTML = "";
+
+      if (renderSource.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      renderSource.forEach(j => {
+        // Build Strategi Badges
+        let stratBadges = "";
+        j.strategi.forEach(str => {
+          stratBadges += `
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-600 border border-blue-100 mr-1 mb-1 inline-block">
+              ${str}
+            </span>
+          `;
+        });
+
+        // Build Absensi Status Badges
+        let absensiBlock = "";
+        if (j.absensi && j.absensi.length > 0) {
+          let listAbsen = j.absensi.map(ab => `<span class="font-medium text-slate-700">${ab.nama}</span> (<span class="text-rose-500 font-semibold">${ab.status}</span>)`).join(', ');
+          absensiBlock = `
+            <div class="mt-3 bg-rose-50/50 p-2.5 rounded-lg border border-rose-100 text-[11px] text-slate-500">
+              ⚠️ <strong class="text-rose-900">Ketidakhadiran:</strong> ${listAbsen}
+            </div>
+          `;
+        } else {
+          absensiBlock = `
+            <div class="mt-3 bg-emerald-50/30 p-2.5 rounded-lg border border-emerald-100 text-[11px] text-slate-500">
+              ✅ <strong class="text-emerald-900">Kehadiran Kelas:</strong> 100% Hadir (Siswa kondusif).
+            </div>
+          `;
+        }
+
+        const html = `
+          <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm space-y-4 hover:shadow-md transition duration-300">
+            <!-- Header Row -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-slate-100 pb-3">
+              <div>
+                <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full uppercase tracking-wider">${j.mapel}</span>
+                <span class="text-xs text-slate-400 font-semibold ml-2">Kelas ${j.kelasSemester}</span>
+              </div>
+              <div class="flex items-center gap-3 text-xs text-slate-400 font-bold self-stretch justify-between md:self-auto">
+                <span>📅 ${formatTanggalId(j.tanggal)} • ⏱️ ${j.jp}</span>
+                <div class="flex gap-2">
+                  <button onclick="triggerEditJurnal('${j.id}')" class="text-slate-500 hover:text-blue-600 p-1 bg-slate-50 hover:bg-blue-50 rounded transition">✍️ Edit</button>
+                  <button onclick="triggerDeleteJurnal('${j.id}')" class="text-slate-500 hover:text-rose-600 p-1 bg-slate-50 hover:bg-rose-50 rounded transition">🗑️ Hapus</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Detail Grid Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
+              <!-- Kolom Kiri: Fokus -->
+              <div class="space-y-2 border-r border-slate-100 pr-0 md:pr-4">
+                <div>
+                  <h4 class="font-extrabold text-slate-500 uppercase tracking-wider text-[10px] mb-1">Materi Pokok</h4>
+                  <p class="text-slate-800 font-semibold text-sm">${j.materi}</p>
+                </div>
+                <div class="pt-2">
+                  <h4 class="font-extrabold text-slate-500 uppercase tracking-wider text-[10px] mb-1">Tujuan Pembelajaran</h4>
+                  <p class="text-slate-600 italic leading-relaxed">"${j.tujuan}"</p>
+                </div>
+              </div>
+
+              <!-- Kolom Tengah: Proses Kegiatan -->
+              <div class="space-y-3 md:col-span-2">
+                <div>
+                  <h5 class="font-bold text-slate-800 text-[11px] mb-1">📝 Rangkuman Deskripsi Kegiatan</h5>
+                  <p class="text-slate-500 leading-relaxed line-clamp-4" title="${j.deskripsiKegiatan}">${j.deskripsiKegiatan}</p>
+                </div>
+
+                <div class="pt-2">
+                  <h4 class="font-extrabold text-slate-500 uppercase tracking-wider text-[10px] mb-1.5">Model / Strategi Terpilih</h4>
+                  <div>${stratBadges}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Footer Penilaian & Refleksi -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50/50 p-4 rounded-xl border border-slate-100 text-xs">
+              <div>
+                <h5 class="font-extrabold text-slate-500 uppercase tracking-wider text-[9px] mb-1">🎯 Penilaian / Evaluasi</h5>
+                <p class="text-slate-600 leading-relaxed">${j.penilaian}</p>
+              </div>
+              <div>
+                <h5 class="font-extrabold text-slate-500 uppercase tracking-wider text-[9px] mb-1">🧠 Catatan Refleksi Guru</h5>
+                <p class="text-slate-600 leading-relaxed">${j.refleksi}</p>
+              </div>
+            </div>
+
+            <!-- Absensi Info -->
+            ${absensiBlock}
+          </div>
+        `;
+        listContainer.insertAdjacentHTML('beforeend', html);
+      });
+    }
+  </script>
+</body>
+</html>
